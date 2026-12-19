@@ -664,7 +664,7 @@ body.paper .btn{border:1px solid var(--line)}
 }
 /* ===== Рекап v2: Wrapped-стиль ===== */
 .stage{background:rgba(6,6,8,.92)}
-.story{--sb:#1E3BFF;--sf:#fff;--sa:#D4FF4F;background:var(--sb);color:var(--sf);border-radius:30px;box-shadow:0 30px 80px rgba(0,0,0,.5);font-family:"Onest",var(--body);transition:background .5s ease,color .5s ease;perspective:none}
+.story{--sb:#1E3BFF;--sf:#fff;--sa:#D4FF4F;background:var(--sb);color:var(--sf);border-radius:30px;box-shadow:0 30px 80px rgba(0,0,0,.5);font-family:"Onest",var(--body);perspective:none}
 .story.t1{--sb:#1E3BFF;--sf:#FFFFFF;--sa:#D4FF4F}
 .story.t2{--sb:#FF4FA3;--sf:#17090F;--sa:#1E3BFF}
 .story.t3{--sb:#111114;--sf:#F4F2EE;--sa:#FF7A2E}
@@ -672,7 +672,7 @@ body.paper .btn{border:1px solid var(--line)}
 .story.t5{--sb:#111114;--sf:#FFFFFF;--sa:#D4FF4F}
 .story.t6{--sb:#FF7A2E;--sf:#170B04;--sa:#FFFFFF}
 .story.t7{--sb:#7A4BFF;--sf:#FFFFFF;--sa:#FFB8DC}
-.story::before,.story::after{content:"";position:absolute;pointer-events:none;z-index:1;backdrop-filter:none;-webkit-backdrop-filter:none;-webkit-mask-image:none;mask-image:none;box-shadow:none;inset:auto;transition:all .8s cubic-bezier(.2,.8,.2,1)}
+.story::before,.story::after{content:"";position:absolute;pointer-events:none;z-index:1;backdrop-filter:none;-webkit-backdrop-filter:none;-webkit-mask-image:none;mask-image:none;box-shadow:none;inset:auto}
 .story::before{display:block!important;width:300px;height:300px;border-radius:50%;background:var(--sa);right:-110px;top:-90px;opacity:.95}
 .story::after{width:420px;height:420px;border-radius:50%;border:20px solid var(--sa);left:-230px;bottom:-250px;opacity:1}
 .story.t2::before{border-radius:40px;transform:rotate(18deg);right:-70px;top:auto;bottom:-80px;width:240px;height:240px}
@@ -692,7 +692,7 @@ body.paper .btn{border:1px solid var(--line)}
   .slide .inner>*{animation:upIn .6s cubic-bezier(.2,.8,.2,1) both}
   .slide .inner>*:nth-child(2){animation-delay:.07s}.slide .inner>*:nth-child(3){animation-delay:.14s}
   .slide .inner>*:nth-child(4){animation-delay:.21s}.slide .inner>*:nth-child(5){animation-delay:.28s}.slide .inner>*:nth-child(n+6){animation-delay:.34s}
-  @keyframes upIn{from{opacity:0;transform:translateY(18px)}}
+  @keyframes upIn{from{opacity:0;transform:translateY(18px)}35%{opacity:1}}
 }
 .slide{padding:72px 28px 34px}
 .slide .k{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;opacity:1;padding:6px 11px;border-radius:999px;background:color-mix(in srgb,var(--sf) 12%,transparent);margin:0 0 16px}
@@ -729,6 +729,26 @@ body.paper .btn{border:1px solid var(--line)}
 .endbtns .btn{background:var(--sa);color:#111114;font-family:"Onest",var(--body);font-weight:800;font-size:17px;padding:16px 22px}
 .endbtns .btn.ghost{background:color-mix(in srgb,var(--sf) 12%,transparent);color:var(--sf)}
 .genimg{border-radius:22px}
+
+.story.t8{--sb:#D4FF4F;--sf:#111114;--sa:#1E3BFF}
+.story.t8::before{width:260px;height:260px;right:-80px;top:-70px}
+.story.t8::after{border-width:22px;left:-200px;bottom:-230px}
+.story.t8 .slide .big{color:var(--sa);font-size:clamp(84px,28vw,150px)}
+.story.t8 .slide h2{font-size:36px}
+.endbtns .btn{background:var(--sf)!important;color:var(--sb)!important}
+.endbtns .btn.ghost{background:color-mix(in srgb,var(--sf) 10%,transparent)!important;color:var(--sf)!important}
+/* читабельность */
+.slide p,.slide p[style]{opacity:1!important}
+.award span,.aw span,.roles span{opacity:1;font-weight:500}
+.tlab{opacity:1;font-weight:600}
+.trow span{opacity:.85;font-weight:600}.trow span.w{opacity:1;font-weight:800}
+.vs span{opacity:.75}
+.qreveal{font-weight:600}
+/* имена */
+#namesRows{display:grid;gap:8px;margin:6px 0 14px}
+#namesRows .nr{display:grid;grid-template-columns:1fr 1.2fr;gap:8px;align-items:center}
+#namesRows .nr span{font-size:15px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#namesRows input{font:inherit;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);width:100%;min-width:0}
 </style>
 </head>
 <body>
@@ -944,6 +964,11 @@ body.paper .btn{border:1px solid var(--line)}
             <div class="chatlist" id="chatList"></div>
             <div class="chatbtns"><button type="button" id="pickTop">Топ-5</button><button type="button" id="pickNone">Сбросить</button></div>
             <p class="hint" id="pickHint">Ничего не выбрано: итоги по всем чатам</p>
+          </div>
+          <div id="namesBox" hidden>
+            <label>Как подписать людей</label>
+            <p class="hint">Так их увидят в историях и на карточке. Впиши ник с @ или любое имя</p>
+            <div id="namesRows"></div>
           </div>
           <label for="yearSel">Год</label>
           <select id="yearSel"></select>
@@ -1241,9 +1266,21 @@ function fillYears(){
   ys.forEach(y=>{ const o=document.createElement("option"); o.value=y; o.textContent=y; sel.appendChild(o); });
   const o=document.createElement("option"); o.value=""; o.textContent="За все время"; sel.appendChild(o);
   if ([...sel.options].some(o=>o.value===prev)) sel.value=prev;
+  updateNames();
 }
+const RENAME=new Map();
+function nameCandidates(){ const list=selectedChats();
+  if(list.length===1){ const cnt=new Map(); for(const m of list[0].messages){ if(m.type==="message"&&m.from) cnt.set(m.from,(cnt.get(m.from)||0)+1); } return [...cnt.entries()].sort((a,b)=>b[1]-a[1]).slice(0,5).map(x=>x[0]); }
+  return list.filter(c=>!/channel/.test(c.type||"")&&c.name).slice().sort((a,b)=>b.messages.length-a.messages.length).slice(0,5).map(c=>c.name); }
+function updateNames(){ const box=$("#namesBox"); if(!box) return; const names=nameCandidates();
+  if(!names.length){ box.hidden=true; return; }
+  $("#namesRows").innerHTML=names.map(n=>`<div class="nr"><span title="${esc(n)}">${esc(n)}</span><input type="text" maxlength="32" data-orig="${esc(n)}" value="${esc(RENAME.get(n)||"")}" placeholder="${esc(n)}" aria-label="Как подписать ${esc(n)}"></div>`).join("");
+  $("#namesRows").querySelectorAll("input").forEach(inp=>inp.oninput=()=>{ const v=inp.value.trim(); v? RENAME.set(inp.dataset.orig,v) : RENAME.delete(inp.dataset.orig); });
+  box.hidden=false; }
+function renamed(c){ if(!RENAME.size) return c; const R=n=>RENAME.get(n)||n;
+  return {...c, name:R(c.name), messages:c.messages.map(m=>(m.from&&RENAME.has(m.from))?{...m,from:RENAME.get(m.from)}:m)}; }
 $("#go").addEventListener("click",async()=>{
-  const y=$("#yearSel").value, list=selectedChats(), btn=$("#go");
+  const y=$("#yearSel").value, list=selectedChats().map(renamed), btn=$("#go");
   if (list.length>1){ RESULT=overview(list, y?+y:null, DATA); if(!RESULT.total) return msg("За этот период сообщений нет",true); RESULT.custom=PICKED.size>1; }
   else { const c=list[0]; RESULT = analyze(c, y?+y:null); RESULT.vibe=vibeStats(c.messages, RESULT.year); RESULT.chatRef=c; if(!RESULT.total) return msg("За этот период сообщений нет",true); }
   RESULT.T=null;
@@ -1426,7 +1463,7 @@ function buildOverviewSlides(r){
   S.push({c:"t3",h:`${timeArt(r.peakHour)}<p class="k">Твое время</p><h2>${esc(TX(r,"timeTitle",hp[0]))}</h2><p>${esc(TX(r,"timeLine",hp[1]))}</p>${hoursHtml(r)}<p>${Math.round(r.nightShare*100)}% твоих сообщений ночью, самый активный месяц ${MONTHS[r.peakMonth]}</p>`});
   if (r.topWords.length>3) S.push({c:"t7",graph:true,h:`<p class="k">Только твои сообщения</p><h2>Твое слово года: «${esc(r.topWords[0][0])}»</h2><div class="graph" data-graph></div><p style="font-size:14px;opacity:.8">${esc(TX(r,"words","Линии связывают слова, которые ты пишешь вместе. Точки можно таскать"))}</p>`});
   if (r.topEmoji.length) S.push({c:"t1",emoji:true,h:`<p class="k">Твои эмодзи</p><h2>${esc(TX(r,"emoji",emojiMood(r.topEmoji)))}</h2><div class="emojis" data-emojis></div><p style="font-size:15px;opacity:.85">Жми на эмодзи, покажу сколько раз</p>`});
-  S.push({c:"t5",end:true,h:`<p class="k">Готово</p><h2>${esc(TX(r,"verdict","Сохрани карточку и кинь в чат"))}</h2>${heatHtml(r)}<p data-score>Пусть остальные тоже посмотрят свои итоги</p><div class="endbtns"><button class="btn" id="share">Поделиться карточкой</button><button class="btn ghost" id="dl">Сохранить картинку</button><button class="btn ghost" id="again">Другой чат</button></div>`});
+  S.push({c:"t8",end:true,confetti:true,h:`<p class="k">Готово</p>${r.year?`<div class="big">${r.year}</div>`:""}<h2>${esc(TX(r,"verdict","Сохрани карточку и кинь в чат"))}</h2>${heatHtml(r)}<p data-score>Пусть остальные тоже посмотрят свои итоги</p><div class="endbtns"><button class="btn" id="share">Поделиться карточкой</button><button class="btn ghost" id="dl">Сохранить картинку</button><button class="btn ghost" id="again">Другой чат</button></div>`});
   return S;
 }
 function fitBigs(root){ root.querySelectorAll(".big,.aura,.agebig").forEach(el=>{ el.style.fontSize=""; let fs=parseFloat(getComputedStyle(el).fontSize); let guard=0; while(el.scrollWidth>el.clientWidth+1 && fs>24 && guard++<40){ fs-=4; el.style.fontSize=fs+"px"; } }); }
@@ -1464,7 +1501,7 @@ function buildSlides(r){
     if (r.topEmoji.length) S.push({c:"t1",emoji:true,h:`<p class="k">Эмодзи года</p><h2>${esc(TX(r,"emoji",emojiMood(r.topEmoji)))}</h2><div class="emojis" data-emojis></div><p style="font-size:15px;opacity:.85">Жми на эмодзи</p>`});
     if (r.awards.length) S.push({c:"t6",h:`<p class="k">Номинации</p><h2>И награды получают</h2>${r.awards.slice(0,5).map(a=>`<div class="aw">${awardIcon(a.t+" "+a.d)}<div><b>${esc(a.t)}: ${esc(a.who)}</b><span>${esc(a.d)}</span></div></div>`).join("")}`});
   }
-  S.push({c:"t5",end:true,h:`<p class="k">Готово</p><h2>${esc(TX(r,"verdict","Сохрани карточку и кинь в чат"))}</h2>${heatHtml(r)}<p data-score>Пусть остальные тоже посмотрят свои итоги</p><div data-genbox></div><div class="endbtns"><button class="btn" id="share">Поделиться карточкой</button><button class="btn ghost" id="dl">Сохранить картинку</button>${r.channel?"":`<button class="btn ghost" id="genImg" hidden>Нарисовать вашу переписку</button>`}<button class="btn ghost" id="again">Другой чат</button></div>`});
+  S.push({c:"t8",end:true,confetti:true,h:`<p class="k">Готово</p>${r.year?`<div class="big">${r.year}</div>`:""}<h2>${esc(TX(r,"verdict","Сохрани карточку и кинь в чат"))}</h2>${heatHtml(r)}<p data-score>Пусть остальные тоже посмотрят свои итоги</p><div data-genbox></div><div class="endbtns"><button class="btn" id="share">Поделиться карточкой</button><button class="btn ghost" id="dl">Сохранить картинку</button>${r.channel?"":`<button class="btn ghost" id="genImg" hidden>Нарисовать вашу переписку</button>`}<button class="btn ghost" id="again">Другой чат</button></div>`});
   return S;
 }
 function hoursHtml(r){ const m=Math.max(...r.hours)||1; return `<div class="hours" aria-hidden="true">${r.hours.map((v,i)=>`<i class="${i===r.peakHour?"peak":""}" style="height:${v/m*100}%"></i>`).join("")}</div><p style="font-size:14px;opacity:.8">0:00 ··· 23:00</p>`; }
